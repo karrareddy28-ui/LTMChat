@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html, body, #root { height: 100%; margin: 0; padding: 0; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: #1a1d23; color: #e2e8f0; }
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #3f4451; border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: #555b6b; }
+}
+
+@keyframes slideInUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes statusPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5); }
+  50%       { box-shadow: 0 0 0 3px rgba(74, 222, 128, 0); }
+}
+
+@keyframes shrink {
+  from { width: 100%; }
+  to   { width: 0%; }
+}
+
+@layer utilities {
+  .messages-scroll { scroll-behavior: smooth; }
+  .sidebar-item { @apply flex items-center gap-2 px-3 py-1.5 rounded-md cursor-pointer text-sm transition-all duration-100; }
+  .sidebar-item:hover { @apply bg-white/10; }
+  .sidebar-item.active { @apply bg-white/20 text-white font-medium; }
+  .msg-input { @apply w-full bg-[#2a2d35] border border-[#3f4451] rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 outline-none resize-none transition-colors; }
+  .msg-input:focus { @apply border-brand-500; }
+  .btn-primary { @apply bg-brand-600 hover:bg-brand-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors; }
+  .btn-ghost { @apply bg-transparent hover:bg-white/10 text-gray-300 px-3 py-2 rounded-lg text-sm transition-colors; }
+  .status-dot { @apply flex-shrink-0 rounded-full; width: 10px; height: 10px; }
+  .status-online  { background: #4ade80; box-shadow: 0 0 0 2px #22252d; animation: statusPulse 2.5s ease-in-out infinite; }
+  .status-away    { background: #facc15; box-shadow: 0 0 0 2px #22252d; }
+  .status-dnd     { background: #f87171; box-shadow: 0 0 0 2px #22252d; }
+  .status-offline { background: #4b5563; box-shadow: 0 0 0 2px #22252d; }
+}
