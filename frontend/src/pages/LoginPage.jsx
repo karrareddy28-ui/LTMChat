@@ -17,7 +17,8 @@ export default function LoginPage() {
       const user = isRegister ? await register(form) : await login(form.email, form.password)
       initSocket(useAuthStore.getState().token)
     } catch (err) {
-      setError(err.response?.data?.error || 'Something went wrong')
+      const errorMsg = err.response?.data?.error;
+      setError(typeof errorMsg === 'object' ? JSON.stringify(errorMsg) : (errorMsg || 'Something went wrong'));
     } finally {
       setLoading(false)
     }

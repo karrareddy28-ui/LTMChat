@@ -7,8 +7,12 @@ const { PrismaClient } = require('@prisma/client');
 const router = express.Router();
 const prisma = new PrismaClient();
 
-const uploadDir = path.join(__dirname, '../../uploads/files');
-if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
+const uploadDir = process.env.VERCEL ? '/tmp/files' : path.join(__dirname, '../../uploads/files');
+try {
+  if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
+} catch (err) {
+  console.log('Skipping directory creation for files (likely read-only filesystem)');
+}
 
 const storage = multer.diskStorage({
   destination: uploadDir,
